@@ -8,19 +8,20 @@ class UsersController < ApplicationController
   end
 
   def create
-    #u =
-    User.create(uid: params[:user][:uid],
+    u = User.create(uid: params[:user][:uid],
       password: params[:user][:password], 
       password_confirmation: params[:user][:password_confirmation])
-    #p = Profile.new(message:"")
-    #p.user = u
-    #p.save
+    p = Profile.new(message:"")
+    p.user = u
+    p.save
     redirect_to users_path
   end
 
   def destroy
     u = User.find(params[:id])
     u.destroy
-    redirect_to user_path
+    p = Profile.find_by(user_id: u.id)
+    p.destroy
+    redirect_to users_path
   end
 end
