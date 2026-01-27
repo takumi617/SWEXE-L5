@@ -1,6 +1,6 @@
 class CreateUsers < ActiveRecord::Migration[8.0]
   def change
-    create_table :users do |t|
+    create_table :users, if_not_exists: true do |t|
       t.string :uid
       t.string :password_digest
 
